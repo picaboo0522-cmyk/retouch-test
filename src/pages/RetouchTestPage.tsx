@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { ImageUploader } from '../components/ImageUploader';
 import { PipelineResultGrid } from '../components/PipelineResultGrid';
 import { PipelineStatus } from '../components/PipelineStatus';
-import { imageToCanvas, loadImage } from '../retouch/canvasUtils';
+import { canvasToBlobUrl, imageToCanvas, loadImage } from '../retouch/canvasUtils';
 import { renderFaceDetectionDebugOverlay } from '../retouch/faceDetectionDebug';
 import { detectFaceLandmarks } from '../retouch/faceLandmarkService';
 import { createSkinMask } from '../retouch/skinMask';
+import { applySkinRetouch } from '../retouch/skinRetouch';
 import type {
   FaceDetectionResult,
   PipelineResults,
@@ -158,6 +159,32 @@ export function RetouchTestPage() {
               : '감지된 얼굴 없음',
         },
       }));
+
+      setStatus('applyingSkinRetouch');
+
+      const skinRetouchedCanvas = await applySkinRetouch(
+        sourceCanvas,
+        skinMaskResult.maskCanvas,
+      );
+      const skinRetouchedImageUrl = await canvasToBlobUrl(skinRetouchedCanvas);
+
+      if (requestId !== requestIdRef.current) {
+        URL.revokeObjectURL(skinRetouchedImageUrl);
+        return;
+      }
+
+      generatedObjectUrlsRef.current.push(skinRetouchedImageUrl);
+      setResults((currentResults) => ({
+        ...currentResults,
+        skinRetouched: {
+          imageUrl: skinRetouchedImageUrl,
+          title: '피부 보정',
+          description:
+            faceDetectionResult.faceCount > 0
+              ? '피부 마스크 영역에 smoothing 적용'
+              : '감지된 얼굴 없음',
+        },
+      }));
       setStatus('done');
     } catch (error) {
       if (requestId !== requestIdRef.current) {
@@ -167,7 +194,7 @@ export function RetouchTestPage() {
       setStatus('failed');
       setErrorMessage(
         error instanceof Error
-          ? error.message
+          ? `파이프라인 실패: ${error.message}`
           : '얼굴 감지 중 알 수 없는 오류가 발생했습니다.',
       );
     }

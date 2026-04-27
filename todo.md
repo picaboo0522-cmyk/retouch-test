@@ -318,23 +318,23 @@
   - [x] 원본 이미지 위에 피부 마스크를 반투명으로 얹은 overlay 이미지를 생성한다.
   - [x] overlay 이미지를 `skinMaskOverlay` 결과에 저장한다.
 
-- [ ] C12. 피부 smoothing 보정 구현
+- [x] C12. 피부 smoothing 보정 구현
   커밋 메시지 예시: `feat: implement skin smoothing with opencv`
   범위: 피부 마스크 영역에만 bilateral smoothing 적용
   완료 기준: 피부 영역만 부드럽게 처리된 보정 결과 이미지가 생성된다.
 
   세부 작업:
-  - [ ] `src/retouch/skinRetouch.ts` 파일을 생성한다.
-  - [ ] `applySkinRetouch(sourceCanvas, skinMaskCanvas)` 함수를 구현한다.
-  - [ ] OpenCV.js를 로드한다.
-  - [ ] source Canvas를 OpenCV Mat으로 변환한다.
-  - [ ] `cv.bilateralFilter`를 적용해 smoothing 이미지를 생성한다.
-  - [ ] smoothing 결과 Mat을 Canvas로 변환한다.
-  - [ ] 원본 Canvas와 smoothing Canvas를 합성할 output Canvas를 생성한다.
-  - [ ] 피부 마스크의 흰색 영역에는 smoothing 픽셀을 적용한다.
-  - [ ] 피부 마스크의 검은색 영역에는 원본 픽셀을 유지한다.
-  - [ ] output Canvas를 Blob URL로 변환해 `skinRetouched` 결과에 저장한다.
-  - [ ] 처리 완료 후 OpenCV Mat 객체를 해제한다.
+  - [x] `src/retouch/skinRetouch.ts` 파일을 생성한다.
+  - [x] `applySkinRetouch(sourceCanvas, skinMaskCanvas)` 함수를 구현한다.
+  - [x] OpenCV.js를 로드한다.
+  - [x] source Canvas를 OpenCV Mat으로 변환한다.
+  - [x] `cv.bilateralFilter`를 적용해 smoothing 이미지를 생성한다.
+  - [x] smoothing 결과 Mat을 Canvas로 변환한다.
+  - [x] 원본 Canvas와 smoothing Canvas를 합성할 output Canvas를 생성한다.
+  - [x] 피부 마스크의 흰색 영역에는 smoothing 픽셀을 적용한다.
+  - [x] 피부 마스크의 검은색 영역에는 원본 픽셀을 유지한다.
+  - [x] output Canvas를 Blob URL로 변환해 `skinRetouched` 결과에 저장한다.
+  - [x] 처리 완료 후 OpenCV Mat 객체를 해제한다.
         예:
         - `src.delete()`
         - `dst.delete()`
