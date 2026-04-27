@@ -221,61 +221,61 @@
 
 ## 2. 얼굴 감지 파이프라인
 
-- [ ] C07. MediaPipe Face Landmarker 연결
+- [x] C07. MediaPipe Face Landmarker 연결
   커밋 메시지 예시: `feat: setup mediapipe face landmarker`
   범위: `@mediapipe/tasks-vision` 설치, Face Landmarker 초기화 모듈 구현
   완료 기준: 브라우저에서 Face Landmarker 인스턴스를 초기화할 수 있다.
 
   세부 작업:
-  - [ ] `@mediapipe/tasks-vision`을 설치한다.
-  - [ ] `src/retouch/faceLandmarkService.ts` 파일을 생성한다.
-  - [ ] `FilesetResolver`와 `FaceLandmarker`를 import한다.
-  - [ ] Face Landmarker 초기화 함수를 구현한다.
+  - [x] `@mediapipe/tasks-vision`을 설치한다.
+  - [x] `src/retouch/faceLandmarkService.ts` 파일을 생성한다.
+  - [x] `FilesetResolver`와 `FaceLandmarker`를 import한다.
+  - [x] Face Landmarker 초기화 함수를 구현한다.
         예: `createFaceLandmarker()`
-  - [ ] wasm fileset 경로를 설정한다.
-  - [ ] 모델 파일 경로를 설정한다.
+  - [x] wasm fileset 경로를 설정한다.
+  - [x] 모델 파일 경로를 설정한다.
         예: `/models/face_landmarker.task`
-  - [ ] `public/models` 폴더에 모델 파일을 배치할 수 있도록 경로를 정리한다.
-  - [ ] Face Landmarker 옵션을 설정한다.
+  - [x] `public/models` 폴더에 모델 파일을 배치할 수 있도록 경로를 정리한다.
+  - [x] Face Landmarker 옵션을 설정한다.
         예:
         - `runningMode: 'IMAGE'`
         - `numFaces: 10`
         - `delegate: 'GPU'`
-  - [ ] 초기화된 Face Landmarker 인스턴스를 재사용하도록 캐싱한다.
-  - [ ] 초기화 실패 시 오류를 반환한다.
+  - [x] 초기화된 Face Landmarker 인스턴스를 재사용하도록 캐싱한다.
+  - [x] 초기화 실패 시 오류를 반환한다.
 
-- [ ] C08. 얼굴 감지 및 랜드마크 추출 구현
+- [x] C08. 얼굴 감지 및 랜드마크 추출 구현
   커밋 메시지 예시: `feat: implement face landmark detection`
   범위: 업로드 이미지에서 얼굴과 랜드마크 좌표 추출
   완료 기준: 업로드된 사진에서 얼굴 개수와 랜드마크 좌표를 얻을 수 있다.
 
   세부 작업:
-  - [ ] `detectFaceLandmarks(image)` 함수를 구현한다.
-  - [ ] Face Landmarker의 이미지 감지 기능을 실행한다.
-  - [ ] 감지된 얼굴 개수를 계산한다.
-  - [ ] normalized landmark 좌표를 Canvas pixel 좌표로 변환한다.
+  - [x] `detectFaceLandmarks(image)` 함수를 구현한다.
+  - [x] Face Landmarker의 이미지 감지 기능을 실행한다.
+  - [x] 감지된 얼굴 개수를 계산한다.
+  - [x] normalized landmark 좌표를 Canvas pixel 좌표로 변환한다.
         예:
         - `x = landmark.x * imageWidth`
         - `y = landmark.y * imageHeight`
-  - [ ] 얼굴별 bounding box를 계산한다.
-  - [ ] 감지된 landmark 배열을 반환한다.
-  - [ ] 감지된 bounding box 배열을 반환한다.
-  - [ ] 얼굴이 감지되지 않으면 `faceCount: 0` 결과를 반환한다.
+  - [x] 얼굴별 bounding box를 계산한다.
+  - [x] 감지된 landmark 배열을 반환한다.
+  - [x] 감지된 bounding box 배열을 반환한다.
+  - [x] 얼굴이 감지되지 않으면 `faceCount: 0` 결과를 반환한다.
 
-- [ ] C09. 얼굴 감지 debug overlay 구현
+- [x] C09. 얼굴 감지 debug overlay 구현
   커밋 메시지 예시: `feat: render face detection debug overlay`
   범위: 원본 이미지 위에 랜드마크, 얼굴 영역, 주요 부위를 표시
   완료 기준: 얼굴 감지 결과를 시각적으로 확인할 수 있다.
 
   세부 작업:
-  - [ ] 원본 Canvas를 복제해 debug Canvas를 생성한다.
-  - [ ] 얼굴별 landmark 점을 debug Canvas에 그린다.
-  - [ ] 얼굴별 bounding box를 debug Canvas에 그린다.
-  - [ ] 눈, 코, 입, 턱선 등 주요 영역을 구분해서 표시한다.
-  - [ ] debug Canvas를 Blob URL로 변환한다.
-  - [ ] 변환된 이미지를 `faceDetected` 결과에 저장한다.
-  - [ ] 얼굴이 감지되지 않으면 원본 이미지를 face detection 결과로 표시한다.
-  - [ ] 감지된 얼굴 수를 테스트 화면에 표시한다.
+  - [x] 원본 Canvas를 복제해 debug Canvas를 생성한다.
+  - [x] 얼굴별 landmark 점을 debug Canvas에 그린다.
+  - [x] 얼굴별 bounding box를 debug Canvas에 그린다.
+  - [x] 눈, 코, 입, 턱선 등 주요 영역을 구분해서 표시한다.
+  - [x] debug Canvas를 Blob URL로 변환한다.
+  - [x] 변환된 이미지를 `faceDetected` 결과에 저장한다.
+  - [x] 얼굴이 감지되지 않으면 원본 이미지를 face detection 결과로 표시한다.
+  - [x] 감지된 얼굴 수를 테스트 화면에 표시한다.
 
 ---
 

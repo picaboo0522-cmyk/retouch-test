@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { ImageUploader } from '../components/ImageUploader';
 import { PipelineResultGrid } from '../components/PipelineResultGrid';
 import { PipelineStatus } from '../components/PipelineStatus';
+import { imageToCanvas, loadImage } from '../retouch/canvasUtils';
+import { renderFaceDetectionDebugOverlay } from '../retouch/faceDetectionDebug';
+import { detectFaceLandmarks } from '../retouch/faceLandmarkService';
 import type {
+  FaceDetectionResult,
   PipelineResults,
   PipelineStatus as PipelineStatusValue,
 } from '../retouch/types';
@@ -11,8 +15,11 @@ export function RetouchTestPage() {
   const [sourceFileName, setSourceFileName] = useState<string>();
   const [status, setStatus] = useState<PipelineStatusValue>('idle');
   const [results, setResults] = useState<PipelineResults>({});
+  const [faceDetection, setFaceDetection] = useState<FaceDetectionResult>();
   const [errorMessage, setErrorMessage] = useState<string>();
   const objectUrlRef = useRef<string | undefined>(undefined);
+  const generatedObjectUrlsRef = useRef<string[]>([]);
+  const requestIdRef = useRef(0);
 
   const pipelineActions = [
     '전체 보정 실행',
@@ -24,14 +31,24 @@ export function RetouchTestPage() {
     '최종 결과',
   ];
 
+  const revokeGeneratedObjectUrls = () => {
+    for (const url of generatedObjectUrlsRef.current) {
+      URL.revokeObjectURL(url);
+    }
+
+    generatedObjectUrlsRef.current = [];
+  };
+
   const handleImageSelected = (imageUrl: string, file: File) => {
     if (objectUrlRef.current) {
       URL.revokeObjectURL(objectUrlRef.current);
     }
 
+    revokeGeneratedObjectUrls();
     objectUrlRef.current = imageUrl;
     setSourceFileName(file.name);
-    setStatus('done');
+    setStatus('loadingImage');
+    setFaceDetection(undefined);
     setErrorMessage(undefined);
     setResults({
       original: {
@@ -40,6 +57,9 @@ export function RetouchTestPage() {
         description: file.name,
       },
     });
+
+    void runFaceDetection(imageUrl, file.name, requestIdRef.current + 1);
+    requestIdRef.current += 1;
   };
 
   const handleUploadError = (message: string) => {
@@ -47,11 +67,76 @@ export function RetouchTestPage() {
     setErrorMessage(message);
   };
 
+  const runFaceDetection = async (
+    imageUrl: string,
+    fileName: string,
+    requestId: number,
+  ) => {
+    try {
+      const image = await loadImage(imageUrl);
+
+      if (requestId !== requestIdRef.current) {
+        return;
+      }
+
+      const sourceCanvas = imageToCanvas(image);
+      setStatus('detectingFace');
+
+      const faceDetectionResult = await detectFaceLandmarks(sourceCanvas);
+
+      if (requestId !== requestIdRef.current) {
+        return;
+      }
+
+      const debugImageUrl = await renderFaceDetectionDebugOverlay(
+        sourceCanvas,
+        faceDetectionResult,
+      );
+
+      generatedObjectUrlsRef.current.push(debugImageUrl);
+      const resultWithDebugImage = {
+        ...faceDetectionResult,
+        debugImageUrl,
+      };
+
+      setFaceDetection(resultWithDebugImage);
+      setResults({
+        original: {
+          imageUrl,
+          title: '원본',
+          description: fileName,
+        },
+        faceDetected: {
+          imageUrl: debugImageUrl,
+          title: '얼굴 감지',
+          description:
+            faceDetectionResult.faceCount > 0
+              ? `감지된 얼굴 ${faceDetectionResult.faceCount}개`
+              : '감지된 얼굴 없음',
+        },
+      });
+      setStatus('done');
+    } catch (error) {
+      if (requestId !== requestIdRef.current) {
+        return;
+      }
+
+      setStatus('failed');
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : '얼굴 감지 중 알 수 없는 오류가 발생했습니다.',
+      );
+    }
+  };
+
   useEffect(() => {
     return () => {
       if (objectUrlRef.current) {
         URL.revokeObjectURL(objectUrlRef.current);
       }
+
+      revokeGeneratedObjectUrls();
     };
   }, []);
 
@@ -99,6 +184,9 @@ export function RetouchTestPage() {
             <p className="section-kicker">Status</p>
             <h2 id="status-title">현재 상태</h2>
             <PipelineStatus status={status} errorMessage={errorMessage} />
+            <p className="face-count">
+              감지된 얼굴: {faceDetection ? `${faceDetection.faceCount}개` : '-'}
+            </p>
           </section>
 
           <section className="panel" aria-labelledby="controls-title">
