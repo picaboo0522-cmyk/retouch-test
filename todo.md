@@ -54,14 +54,14 @@
         예: `Auto Retouch Test Pipeline`
   - [x] 브라우저에서 앱이 정상 표시되는지 확인한다.
 
-- [ ] C01. 자동 보정 테스트용 타입과 상태 모델 정의
+- [x] C01. 자동 보정 테스트용 타입과 상태 모델 정의
   커밋 메시지 예시: `feat: define retouch test state model`
   범위: 업로드 이미지, 파이프라인 상태, 단계별 결과 이미지, 오류 상태를 관리할 타입 정의
   완료 기준: 보정 테스트 파이프라인의 입력/결과/상태를 일관되게 관리할 수 있다.
 
   세부 작업:
-  - [ ] `src/retouch/types.ts` 파일을 생성한다.
-  - [ ] 파이프라인 상태 타입을 정의한다.
+  - [x] `src/retouch/types.ts` 파일을 생성한다.
+  - [x] 파이프라인 상태 타입을 정의한다.
         예:
         - `idle`
         - `loadingImage`
@@ -72,7 +72,7 @@
         - `renderingFinal`
         - `done`
         - `failed`
-  - [ ] 파이프라인 단계별 결과 타입을 정의한다.
+  - [x] 파이프라인 단계별 결과 타입을 정의한다.
         예:
         - `original`
         - `faceDetected`
@@ -86,18 +86,18 @@
         - `featureRetouched`
         - `final`
         - `error`
-  - [ ] 얼굴 감지 결과 타입을 정의한다.
+  - [x] 얼굴 감지 결과 타입을 정의한다.
         예:
         - `faceCount`
         - `landmarks`
         - `boundingBoxes`
         - `debugImageUrl`
-  - [ ] 피부 마스크 결과 타입을 정의한다.
+  - [x] 피부 마스크 결과 타입을 정의한다.
         예:
         - `maskCanvas`
         - `maskImageUrl`
         - `overlayImageUrl`
-  - [ ] 파이프라인별 처리 시간 타입을 정의한다.
+  - [x] 파이프라인별 처리 시간 타입을 정의한다.
         예:
         - `faceDetectionTimeMs`
         - `skinMaskTimeMs`
