@@ -281,42 +281,42 @@
 
 ## 3. 피부 보정 파이프라인
 
-- [ ] C10. OpenCV.js 로더 구현
+- [x] C10. OpenCV.js 로더 구현
   커밋 메시지 예시: `feat: setup opencv js loader`
   범위: 브라우저에서 OpenCV.js를 로드하고 사용할 수 있는 모듈 구현
   완료 기준: 피부 보정 단계에서 `cv.bilateralFilter`를 호출할 수 있다.
 
   세부 작업:
-  - [ ] `public/opencv/opencv.js` 경로를 준비한다.
-  - [ ] `src/retouch/opencvService.ts` 파일을 생성한다.
-  - [ ] OpenCV.js 스크립트를 동적으로 로드하는 함수를 구현한다.
+  - [x] `public/opencv/opencv.js` 경로를 준비한다.
+  - [x] `src/retouch/opencvService.ts` 파일을 생성한다.
+  - [x] OpenCV.js 스크립트를 동적으로 로드하는 함수를 구현한다.
         예: `loadOpenCv()`
-  - [ ] 이미 로드된 경우 중복 로드를 막는다.
-  - [ ] `cv.onRuntimeInitialized` 완료 후 Promise를 resolve한다.
-  - [ ] 로드 실패 시 Promise를 reject한다.
-  - [ ] 피부 보정 단계 실행 전에 OpenCV.js 로드 완료 여부를 확인한다.
-  - [ ] OpenCV 로드 실패 시 피부 보정 단계를 실패 처리한다.
+  - [x] 이미 로드된 경우 중복 로드를 막는다.
+  - [x] `cv.onRuntimeInitialized` 완료 후 Promise를 resolve한다.
+  - [x] 로드 실패 시 Promise를 reject한다.
+  - [x] 피부 보정 단계 실행 전에 OpenCV.js 로드 완료 여부를 확인한다.
+  - [x] OpenCV 로드 실패 시 피부 보정 단계를 실패 처리한다.
 
-- [ ] C11. 피부 마스크 생성 구현
+- [x] C11. 피부 마스크 생성 구현
   커밋 메시지 예시: `feat: create skin mask from face landmarks`
   범위: 얼굴 랜드마크를 기준으로 피부 보정 대상 영역과 제외 영역을 마스크로 생성
   완료 기준: 피부 보정 적용 영역이 흰색, 제외 영역이 검은색인 마스크 이미지가 생성된다.
 
   세부 작업:
-  - [ ] `src/retouch/skinMask.ts` 파일을 생성한다.
-  - [ ] `createSkinMask(sourceCanvas, faceDetectionResult)` 함수를 구현한다.
-  - [ ] 얼굴 외곽 영역 path를 생성한다.
-  - [ ] 볼, 이마, 턱, 코 주변 피부 영역 path를 생성한다.
-  - [ ] 눈 영역 제외 path를 생성한다.
-  - [ ] 눈썹 영역 제외 path를 생성한다.
-  - [ ] 입술/입/치아 영역 제외 path를 생성한다.
-  - [ ] 콧구멍 주변 제외 path를 생성한다.
-  - [ ] 보정 대상 영역을 흰색으로 채운다.
-  - [ ] 제외 영역을 검은색으로 지운다.
-  - [ ] 얼굴이 여러 개일 경우 얼굴별 mask를 하나의 Canvas에 합성한다.
-  - [ ] mask Canvas를 Blob URL로 변환해 `skinMask` 결과에 저장한다.
-  - [ ] 원본 이미지 위에 피부 마스크를 반투명으로 얹은 overlay 이미지를 생성한다.
-  - [ ] overlay 이미지를 `skinMaskOverlay` 결과에 저장한다.
+  - [x] `src/retouch/skinMask.ts` 파일을 생성한다.
+  - [x] `createSkinMask(sourceCanvas, faceDetectionResult)` 함수를 구현한다.
+  - [x] 얼굴 외곽 영역 path를 생성한다.
+  - [x] 볼, 이마, 턱, 코 주변 피부 영역 path를 생성한다.
+  - [x] 눈 영역 제외 path를 생성한다.
+  - [x] 눈썹 영역 제외 path를 생성한다.
+  - [x] 입술/입/치아 영역 제외 path를 생성한다.
+  - [x] 콧구멍 주변 제외 path를 생성한다.
+  - [x] 보정 대상 영역을 흰색으로 채운다.
+  - [x] 제외 영역을 검은색으로 지운다.
+  - [x] 얼굴이 여러 개일 경우 얼굴별 mask를 하나의 Canvas에 합성한다.
+  - [x] mask Canvas를 Blob URL로 변환해 `skinMask` 결과에 저장한다.
+  - [x] 원본 이미지 위에 피부 마스크를 반투명으로 얹은 overlay 이미지를 생성한다.
+  - [x] overlay 이미지를 `skinMaskOverlay` 결과에 저장한다.
 
 - [ ] C12. 피부 smoothing 보정 구현
   커밋 메시지 예시: `feat: implement skin smoothing with opencv`

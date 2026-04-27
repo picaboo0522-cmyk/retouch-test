@@ -5,10 +5,12 @@ import { PipelineStatus } from '../components/PipelineStatus';
 import { imageToCanvas, loadImage } from '../retouch/canvasUtils';
 import { renderFaceDetectionDebugOverlay } from '../retouch/faceDetectionDebug';
 import { detectFaceLandmarks } from '../retouch/faceLandmarkService';
+import { createSkinMask } from '../retouch/skinMask';
 import type {
   FaceDetectionResult,
   PipelineResults,
   PipelineStatus as PipelineStatusValue,
+  SkinMaskResult,
 } from '../retouch/types';
 
 export function RetouchTestPage() {
@@ -16,6 +18,7 @@ export function RetouchTestPage() {
   const [status, setStatus] = useState<PipelineStatusValue>('idle');
   const [results, setResults] = useState<PipelineResults>({});
   const [faceDetection, setFaceDetection] = useState<FaceDetectionResult>();
+  const [skinMask, setSkinMask] = useState<SkinMaskResult>();
   const [errorMessage, setErrorMessage] = useState<string>();
   const objectUrlRef = useRef<string | undefined>(undefined);
   const generatedObjectUrlsRef = useRef<string[]>([]);
@@ -49,6 +52,7 @@ export function RetouchTestPage() {
     setSourceFileName(file.name);
     setStatus('loadingImage');
     setFaceDetection(undefined);
+    setSkinMask(undefined);
     setErrorMessage(undefined);
     setResults({
       original: {
@@ -100,7 +104,8 @@ export function RetouchTestPage() {
       };
 
       setFaceDetection(resultWithDebugImage);
-      setResults({
+      setResults((currentResults) => ({
+        ...currentResults,
         original: {
           imageUrl,
           title: '원본',
@@ -114,7 +119,45 @@ export function RetouchTestPage() {
               ? `감지된 얼굴 ${faceDetectionResult.faceCount}개`
               : '감지된 얼굴 없음',
         },
-      });
+      }));
+
+      setStatus('creatingSkinMask');
+
+      const skinMaskResult = await createSkinMask(
+        sourceCanvas,
+        resultWithDebugImage,
+      );
+
+      if (requestId !== requestIdRef.current) {
+        URL.revokeObjectURL(skinMaskResult.maskImageUrl);
+        URL.revokeObjectURL(skinMaskResult.overlayImageUrl);
+        return;
+      }
+
+      generatedObjectUrlsRef.current.push(
+        skinMaskResult.maskImageUrl,
+        skinMaskResult.overlayImageUrl,
+      );
+      setSkinMask(skinMaskResult);
+      setResults((currentResults) => ({
+        ...currentResults,
+        skinMask: {
+          imageUrl: skinMaskResult.maskImageUrl,
+          title: '피부 마스크',
+          description:
+            faceDetectionResult.faceCount > 0
+              ? '흰색: 보정 대상, 검은색: 제외 영역'
+              : '감지된 얼굴 없음',
+        },
+        skinMaskOverlay: {
+          imageUrl: skinMaskResult.overlayImageUrl,
+          title: '피부 마스크 오버레이',
+          description:
+            faceDetectionResult.faceCount > 0
+              ? '원본 위에 보정 대상 영역 표시'
+              : '감지된 얼굴 없음',
+        },
+      }));
       setStatus('done');
     } catch (error) {
       if (requestId !== requestIdRef.current) {
@@ -186,6 +229,9 @@ export function RetouchTestPage() {
             <PipelineStatus status={status} errorMessage={errorMessage} />
             <p className="face-count">
               감지된 얼굴: {faceDetection ? `${faceDetection.faceCount}개` : '-'}
+            </p>
+            <p className="face-count">
+              피부 마스크: {skinMask ? '생성됨' : '-'}
             </p>
           </section>
 
