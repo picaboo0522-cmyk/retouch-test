@@ -1,4 +1,28 @@
+import { useEffect, useRef, useState } from 'react';
+import { ImageUploader } from '../components/ImageUploader';
+import type { PipelineResults } from '../retouch/types';
+
+const resultCards = [
+  { key: 'original', title: '원본' },
+  { key: 'faceDetected', title: '얼굴 감지' },
+  { key: 'skinMask', title: '피부 마스크' },
+  { key: 'skinMaskOverlay', title: '피부 마스크 오버레이' },
+  { key: 'skinRetouched', title: '피부 보정' },
+  { key: 'eyeOverlay', title: '눈 영역 오버레이' },
+  { key: 'eyeRetouched', title: '눈 보정' },
+  { key: 'faceShapeOverlay', title: '윤곽 오버레이' },
+  { key: 'faceShapeRetouched', title: '윤곽 보정' },
+  { key: 'featureRetouched', title: '이목구비 최종' },
+  { key: 'final', title: '최종 결과' },
+] as const;
+
 export function RetouchTestPage() {
+  const [sourceImageUrl, setSourceImageUrl] = useState<string>();
+  const [sourceFileName, setSourceFileName] = useState<string>();
+  const [results, setResults] = useState<PipelineResults>({});
+  const [errorMessage, setErrorMessage] = useState<string>();
+  const objectUrlRef = useRef<string | undefined>(undefined);
+
   const pipelineActions = [
     '전체 보정 실행',
     '얼굴 감지',
@@ -9,19 +33,31 @@ export function RetouchTestPage() {
     '최종 결과',
   ];
 
-  const resultCards = [
-    '원본',
-    '얼굴 감지',
-    '피부 마스크',
-    '피부 마스크 오버레이',
-    '피부 보정',
-    '눈 영역 오버레이',
-    '눈 보정',
-    '윤곽 오버레이',
-    '윤곽 보정',
-    '이목구비 최종',
-    '최종 결과',
-  ];
+  const handleImageSelected = (imageUrl: string, file: File) => {
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current);
+    }
+
+    objectUrlRef.current = imageUrl;
+    setSourceImageUrl(imageUrl);
+    setSourceFileName(file.name);
+    setErrorMessage(undefined);
+    setResults({
+      original: {
+        imageUrl,
+        title: '원본',
+        description: file.name,
+      },
+    });
+  };
+
+  useEffect(() => {
+    return () => {
+      if (objectUrlRef.current) {
+        URL.revokeObjectURL(objectUrlRef.current);
+      }
+    };
+  }, []);
 
   return (
     <main className="app-shell">
@@ -41,10 +77,13 @@ export function RetouchTestPage() {
               <p className="section-kicker">Input</p>
               <h2 id="upload-title">이미지 업로드</h2>
             </div>
-            <div className="upload-dropzone">
-              <p>이미지 업로드 영역</p>
-              <span>JPG, JPEG, PNG, WEBP</span>
-            </div>
+            <ImageUploader
+              onImageSelected={handleImageSelected}
+              onError={setErrorMessage}
+            />
+            {sourceFileName ? (
+              <p className="upload-summary">선택된 파일: {sourceFileName}</p>
+            ) : null}
           </section>
 
           <section className="panel" aria-labelledby="results-title">
@@ -56,10 +95,19 @@ export function RetouchTestPage() {
               <span className="muted-label">11 steps</span>
             </div>
             <div className="result-grid">
-              {resultCards.map((title) => (
-                <article className="result-card" key={title}>
-                  <div className="image-placeholder">아직 결과 없음</div>
-                  <h3>{title}</h3>
+              {resultCards.map(({ key, title }) => (
+                <article className="result-card" key={key}>
+                  {results[key]?.imageUrl ? (
+                    <img src={results[key].imageUrl} alt={`${title} 결과`} />
+                  ) : (
+                    <div className="image-placeholder">아직 결과 없음</div>
+                  )}
+                  <div>
+                    <h3>{title}</h3>
+                    {results[key]?.description ? (
+                      <p>{results[key].description}</p>
+                    ) : null}
+                  </div>
                 </article>
               ))}
             </div>
@@ -70,7 +118,9 @@ export function RetouchTestPage() {
           <section className="panel status-panel" aria-labelledby="status-title">
             <p className="section-kicker">Status</p>
             <h2 id="status-title">현재 상태</h2>
-            <div className="status-pill">대기 중</div>
+            <div className="status-pill">
+              {sourceImageUrl ? '이미지 업로드 완료' : '대기 중'}
+            </div>
           </section>
 
           <section className="panel" aria-labelledby="controls-title">
@@ -107,7 +157,7 @@ export function RetouchTestPage() {
           <section className="panel error-panel" aria-labelledby="error-title">
             <p className="section-kicker">Error</p>
             <h2 id="error-title">오류 메시지</h2>
-            <p>표시할 오류가 없습니다.</p>
+            <p>{errorMessage ?? '표시할 오류가 없습니다.'}</p>
           </section>
         </aside>
       </section>
