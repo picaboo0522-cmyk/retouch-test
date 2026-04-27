@@ -150,35 +150,35 @@
   - [x] 새 이미지를 업로드하면 기존 파이프라인 결과를 초기화한다.
   - [x] 새 이미지 업로드 시 이전 Blob URL을 해제한다.
 
-- [ ] C04. Canvas 이미지 유틸 함수 구현
+- [x] C04. Canvas 이미지 유틸 함수 구현
   커밋 메시지 예시: `feat: add canvas image utilities`
   범위: 이미지 로드, Canvas 변환, Blob URL 생성, debug drawing 유틸 구현
   완료 기준: 업로드된 이미지를 Canvas 기반 파이프라인에서 사용할 수 있다.
 
   세부 작업:
-  - [ ] `src/retouch/canvasUtils.ts` 파일을 생성한다.
-  - [ ] 이미지 URL을 `HTMLImageElement`로 로드하는 함수를 구현한다.
+  - [x] `src/retouch/canvasUtils.ts` 파일을 생성한다.
+  - [x] 이미지 URL을 `HTMLImageElement`로 로드하는 함수를 구현한다.
         예: `loadImage(url)`
-  - [ ] `HTMLImageElement`를 Canvas로 변환하는 함수를 구현한다.
+  - [x] `HTMLImageElement`를 Canvas로 변환하는 함수를 구현한다.
         예: `imageToCanvas(image)`
-  - [ ] Canvas를 Blob URL로 변환하는 함수를 구현한다.
+  - [x] Canvas를 Blob URL로 변환하는 함수를 구현한다.
         예: `canvasToBlobUrl(canvas)`
-  - [ ] Canvas를 복제하는 함수를 구현한다.
+  - [x] Canvas를 복제하는 함수를 구현한다.
         예: `cloneCanvas(canvas)`
-  - [ ] Canvas 위에 점을 그리는 debug 함수를 구현한다.
-  - [ ] Canvas 위에 선을 그리는 debug 함수를 구현한다.
-  - [ ] Canvas 위에 bounding box를 그리는 debug 함수를 구현한다.
-  - [ ] Canvas 위에 반투명 overlay를 합성하는 함수를 구현한다.
+  - [x] Canvas 위에 점을 그리는 debug 함수를 구현한다.
+  - [x] Canvas 위에 선을 그리는 debug 함수를 구현한다.
+  - [x] Canvas 위에 bounding box를 그리는 debug 함수를 구현한다.
+  - [x] Canvas 위에 반투명 overlay를 합성하는 함수를 구현한다.
 
-- [ ] C05. 파이프라인 상태 표시 UI 구현
+- [x] C05. 파이프라인 상태 표시 UI 구현
   커밋 메시지 예시: `feat: add retouch pipeline status display`
   범위: 현재 실행 중인 파이프라인 단계와 오류 상태 표시
   완료 기준: 보정 파이프라인이 어느 단계에서 실행 중인지 화면에서 확인할 수 있다.
 
   세부 작업:
-  - [ ] `src/components/PipelineStatus.tsx` 파일을 생성한다.
-  - [ ] 파이프라인 상태값을 props로 받는다.
-  - [ ] 상태별 표시 문구를 매핑한다.
+  - [x] `src/components/PipelineStatus.tsx` 파일을 생성한다.
+  - [x] 파이프라인 상태값을 props로 받는다.
+  - [x] 상태별 표시 문구를 매핑한다.
         예:
         - `이미지 불러오는 중`
         - `얼굴 감지 중`
@@ -188,22 +188,22 @@
         - `최종 이미지 생성 중`
         - `완료`
         - `실패`
-  - [ ] 현재 상태 문구를 화면에 표시한다.
-  - [ ] 실행 중 상태에서는 간단한 로딩 표시를 보여준다.
-  - [ ] 실패 상태에서는 오류 메시지를 표시한다.
+  - [x] 현재 상태 문구를 화면에 표시한다.
+  - [x] 실행 중 상태에서는 간단한 로딩 표시를 보여준다.
+  - [x] 실패 상태에서는 오류 메시지를 표시한다.
 
-- [ ] C06. 파이프라인 결과 이미지 그리드 구현
+- [x] C06. 파이프라인 결과 이미지 그리드 구현
   커밋 메시지 예시: `feat: add retouch result grid`
   범위: 단계별 결과 이미지를 카드 형태로 확인할 수 있는 UI 구현
   완료 기준: 원본/얼굴 감지/피부 마스크/피부 보정/이목구비 보정/최종 결과가 각각 표시된다.
 
   세부 작업:
-  - [ ] `src/components/ResultCard.tsx` 파일을 생성한다.
-  - [ ] 결과 카드에 제목, 설명, 이미지, 다운로드 버튼을 표시한다.
-  - [ ] 이미지가 없을 경우 `아직 결과 없음` 상태를 표시한다.
-  - [ ] `src/components/PipelineResultGrid.tsx` 파일을 생성한다.
-  - [ ] 파이프라인 결과 객체를 받아 단계별 카드를 렌더링한다.
-  - [ ] 결과 카드 표시 순서를 고정한다.
+  - [x] `src/components/ResultCard.tsx` 파일을 생성한다.
+  - [x] 결과 카드에 제목, 설명, 이미지, 다운로드 버튼을 표시한다.
+  - [x] 이미지가 없을 경우 `아직 결과 없음` 상태를 표시한다.
+  - [x] `src/components/PipelineResultGrid.tsx` 파일을 생성한다.
+  - [x] 파이프라인 결과 객체를 받아 단계별 카드를 렌더링한다.
+  - [x] 결과 카드 표시 순서를 고정한다.
         예:
         1. 원본
         2. 얼굴 감지

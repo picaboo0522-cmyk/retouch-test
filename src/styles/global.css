@@ -203,6 +203,31 @@ h3 {
   word-break: break-all;
 }
 
+.result-card-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+}
+
+.download-link {
+  border: 1px solid #c9d8d2;
+  border-radius: 8px;
+  color: #1f6f5b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 7px 9px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.download-link.is-disabled {
+  border-color: #d9dee5;
+  color: #a0a9b3;
+  cursor: not-allowed;
+}
+
 .image-placeholder {
   display: grid;
   place-items: center;
@@ -225,7 +250,15 @@ h3 {
   gap: 12px;
 }
 
+.pipeline-status {
+  display: grid;
+  gap: 10px;
+}
+
 .status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   width: fit-content;
   border: 1px solid #bfd7ca;
   border-radius: 999px;
@@ -234,6 +267,34 @@ h3 {
   padding: 6px 10px;
   font-size: 0.88rem;
   font-weight: 700;
+}
+
+.status-pill-failed {
+  border-color: #f0b6b6;
+  background: #fff0f0;
+  color: #a33333;
+}
+
+.status-pill-done {
+  border-color: #b7d3f0;
+  background: #f0f7ff;
+  color: #285c91;
+}
+
+.status-spinner {
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 999px;
+  animation: status-spin 800ms linear infinite;
+}
+
+.status-error {
+  margin: 0;
+  color: #a33333;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .action-list {
@@ -304,5 +365,11 @@ h3 {
 @media (max-width: 900px) {
   .test-layout {
     grid-template-columns: 1fr;
+  }
+}
+
+@keyframes status-spin {
+  to {
+    transform: rotate(360deg);
   }
 }

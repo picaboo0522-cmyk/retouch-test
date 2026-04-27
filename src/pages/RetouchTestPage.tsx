@@ -1,24 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { ImageUploader } from '../components/ImageUploader';
-import type { PipelineResults } from '../retouch/types';
-
-const resultCards = [
-  { key: 'original', title: '원본' },
-  { key: 'faceDetected', title: '얼굴 감지' },
-  { key: 'skinMask', title: '피부 마스크' },
-  { key: 'skinMaskOverlay', title: '피부 마스크 오버레이' },
-  { key: 'skinRetouched', title: '피부 보정' },
-  { key: 'eyeOverlay', title: '눈 영역 오버레이' },
-  { key: 'eyeRetouched', title: '눈 보정' },
-  { key: 'faceShapeOverlay', title: '윤곽 오버레이' },
-  { key: 'faceShapeRetouched', title: '윤곽 보정' },
-  { key: 'featureRetouched', title: '이목구비 최종' },
-  { key: 'final', title: '최종 결과' },
-] as const;
+import { PipelineResultGrid } from '../components/PipelineResultGrid';
+import { PipelineStatus } from '../components/PipelineStatus';
+import type {
+  PipelineResults,
+  PipelineStatus as PipelineStatusValue,
+} from '../retouch/types';
 
 export function RetouchTestPage() {
-  const [sourceImageUrl, setSourceImageUrl] = useState<string>();
   const [sourceFileName, setSourceFileName] = useState<string>();
+  const [status, setStatus] = useState<PipelineStatusValue>('idle');
   const [results, setResults] = useState<PipelineResults>({});
   const [errorMessage, setErrorMessage] = useState<string>();
   const objectUrlRef = useRef<string | undefined>(undefined);
@@ -39,8 +30,8 @@ export function RetouchTestPage() {
     }
 
     objectUrlRef.current = imageUrl;
-    setSourceImageUrl(imageUrl);
     setSourceFileName(file.name);
+    setStatus('done');
     setErrorMessage(undefined);
     setResults({
       original: {
@@ -49,6 +40,11 @@ export function RetouchTestPage() {
         description: file.name,
       },
     });
+  };
+
+  const handleUploadError = (message: string) => {
+    setStatus('failed');
+    setErrorMessage(message);
   };
 
   useEffect(() => {
@@ -79,7 +75,7 @@ export function RetouchTestPage() {
             </div>
             <ImageUploader
               onImageSelected={handleImageSelected}
-              onError={setErrorMessage}
+              onError={handleUploadError}
             />
             {sourceFileName ? (
               <p className="upload-summary">선택된 파일: {sourceFileName}</p>
@@ -94,23 +90,7 @@ export function RetouchTestPage() {
               </div>
               <span className="muted-label">11 steps</span>
             </div>
-            <div className="result-grid">
-              {resultCards.map(({ key, title }) => (
-                <article className="result-card" key={key}>
-                  {results[key]?.imageUrl ? (
-                    <img src={results[key].imageUrl} alt={`${title} 결과`} />
-                  ) : (
-                    <div className="image-placeholder">아직 결과 없음</div>
-                  )}
-                  <div>
-                    <h3>{title}</h3>
-                    {results[key]?.description ? (
-                      <p>{results[key].description}</p>
-                    ) : null}
-                  </div>
-                </article>
-              ))}
-            </div>
+            <PipelineResultGrid results={results} />
           </section>
         </div>
 
@@ -118,9 +98,7 @@ export function RetouchTestPage() {
           <section className="panel status-panel" aria-labelledby="status-title">
             <p className="section-kicker">Status</p>
             <h2 id="status-title">현재 상태</h2>
-            <div className="status-pill">
-              {sourceImageUrl ? '이미지 업로드 완료' : '대기 중'}
-            </div>
+            <PipelineStatus status={status} errorMessage={errorMessage} />
           </section>
 
           <section className="panel" aria-labelledby="controls-title">
